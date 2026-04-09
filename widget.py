@@ -4,6 +4,7 @@ from database import inserir
 from database import criartabela
 from database import listar
 from PyQt6.QtWidgets import QApplication, QWidget, QInputDialog
+from database import buscarmaterias
 
 # Important:
 # You need to run the following command to generate the ui_form.py file
@@ -19,6 +20,7 @@ class Widget(QWidget):
         self.ui = Ui_Widget()
         self.ui.setupUi(self)
         self.ui.btnAdicionar.clicked.connect(self.adicionar_materia)
+        self.ui.listaMaterias.itemClicked.connect(self.mostrar_materia)
     def adicionar_materia(self):
             nome, ok = QInputDialog.getText(self, 'Nova Matéria', 'Nome da matéria:')
             if ok:
@@ -27,7 +29,12 @@ class Widget(QWidget):
                     print("inserindo:", nome, meta)
                     inserir('materias',nome, meta)
                     self.ui.listaMaterias.addItem(nome)
-    def mostrar materia(self, item)
+    def mostrar_materia(self, item):
+        resultados = listar('materias')
+        results = buscarmaterias(item.text())
+        self.ui.labelNome.setText(f"Nome: {results[1]}")
+        self.ui.labelMeta.setText(f"Meta: {results[2]}")
+        self.ui.labelConcluidas.setText(f"Concluidas: {results[3]}")
 
 
 

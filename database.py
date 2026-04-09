@@ -12,4 +12,6 @@ def listar(tabela):
     cursor.execute(f'SELECT * FROM {tabela}')
     resultados= cursor.fetchall()
     print(resultados)
-    
+def buscarmaterias(result):
+    cursor.execute(f"SELECT * FROM materias WHERE nome = '{result}'")
+    return cursor.fetchone()
